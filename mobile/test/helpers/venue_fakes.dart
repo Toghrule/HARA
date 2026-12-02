@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:hara/core/network/api_client.dart';
 import 'package:hara/features/reservations/data/reservation_state.dart';
 import 'package:hara/features/restaurants/data/opening_hours.dart';
+import 'package:hara/features/venue/data/promotion.dart';
 import 'package:hara/features/venue/data/venue_me.dart';
 import 'package:hara/features/venue/data/venue_models.dart';
 import 'package:hara/features/venue/data/venue_repository.dart';
@@ -326,6 +327,48 @@ class FakeVenueRepository extends VenueRepository {
       ),
       ...changeRequests,
     ];
+  }
+
+  /// What the "promote" screen shows; `startedPayments` are the packages the owner started paying for (in order).
+  VenuePromotion promotion = const VenuePromotion(
+    paymentsAvailable: true,
+    isFeatured: false,
+    packages: [PromotionPackage(id: 'p7', days: 7, price: 10.5), PromotionPackage(id: 'p30', days: 30, price: 30)],
+    payments: [],
+  );
+  final List<({String packageId, String language})> startedPayments = [];
+  Object? startPaymentError;
+
+  /// How the awaited payment stands; a test changes it to pretend the provider answered.
+  PaymentState paymentState = PaymentState.pending;
+  int paymentChecks = 0;
+  Object? paymentCheckError;
+
+  @override
+  Future<VenuePromotion> getPromotion() async => promotion;
+
+  @override
+  Future<StartedPayment> startPayment({required String packageId, required String language}) async {
+    if (startPaymentError != null) throw startPaymentError!;
+    startedPayments.add((packageId: packageId, language: language));
+
+    return StartedPayment(paymentId: 'pay-${startedPayments.length}', url: 'https://pay.example/pay-${startedPayments.length}');
+  }
+
+  @override
+  Future<PromotionPayment> getPayment(String paymentId) async {
+    paymentChecks++;
+    if (paymentCheckError != null) throw paymentCheckError!;
+    final package = promotion.packages.firstWhere((p) => p.id == startedPayments.last.packageId);
+
+    return PromotionPayment(
+      id: paymentId,
+      days: package.days,
+      amount: package.price,
+      state: paymentState,
+      createdAt: DateTime.now(),
+      featuredUntil: paymentState == PaymentState.paid ? DateTime(2026, 12, 24) : null,
+    );
   }
 }
 

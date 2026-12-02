@@ -2259,6 +2259,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{percent}% off'**
   String discountPercentOff(int percent);
+
+  /// No description provided for @promoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Promote'**
+  String get promoteTitle;
+
+  /// No description provided for @promoteCardText.
+  ///
+  /// In en, this message translates to:
+  /// **'Get your restaurant shown at the very top of the app, among the week\'s picks.'**
+  String get promoteCardText;
+
+  /// No description provided for @promoteIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A promoted restaurant is shown at the top of the app and marked \"Promoted\" in the list. Choose how long and pay by card.'**
+  String get promoteIntro;
+
+  /// No description provided for @promoteFeaturedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Your restaurant is promoted until {date}.'**
+  String promoteFeaturedUntil(String date);
+
+  /// No description provided for @promoteNotFeatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Your restaurant is not promoted right now.'**
+  String get promoteNotFeatured;
+
+  /// No description provided for @promoteFeaturedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Promoted'**
+  String get promoteFeaturedBadge;
+
+  /// No description provided for @promoteChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how long'**
+  String get promoteChoose;
+
+  /// No description provided for @promotePackageDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String promotePackageDays(int days);
+
+  /// No description provided for @promotePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} ₼'**
+  String promotePrice(String price);
+
+  /// No description provided for @promotePay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay by card'**
+  String get promotePay;
+
+  /// No description provided for @promoteSecureNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You will enter your card on a secure payment page. HARA never sees or stores your card details.'**
+  String get promoteSecureNote;
+
+  /// No description provided for @promoteUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Online payment will open soon.'**
+  String get promoteUnavailable;
+
+  /// No description provided for @promoteNoPackages.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to choose yet. Please look again a little later.'**
+  String get promoteNoPackages;
+
+  /// No description provided for @promoteWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the result of the payment…'**
+  String get promoteWaiting;
+
+  /// No description provided for @promoteWaitingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the payment on the payment page, then come back here.'**
+  String get promoteWaitingHint;
+
+  /// No description provided for @promoteCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get promoteCheck;
+
+  /// No description provided for @promoteStartOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get promoteStartOver;
+
+  /// No description provided for @promotePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment received! Your restaurant is promoted until {date}.'**
+  String promotePaid(String date);
+
+  /// No description provided for @promoteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment did not go through and nothing was taken from your card. You can try again.'**
+  String get promoteFailed;
+
+  /// No description provided for @promoteHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get promoteHistory;
+
+  /// No description provided for @promoteStatusPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get promoteStatusPaid;
+
+  /// No description provided for @promoteStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get promoteStatusPending;
+
+  /// No description provided for @promoteStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not completed'**
+  String get promoteStatusFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -82,6 +82,23 @@ class RestaurantTab extends ConsumerWidget {
             },
             child: Text(l10n.requestAChange),
           ),
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              key: const Key('promoteCard'),
+              contentPadding: const EdgeInsets.all(16),
+              leading: Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(color: theme.colorScheme.secondaryContainer, borderRadius: BorderRadius.circular(16)),
+                child: Icon(Icons.star_rounded, color: theme.colorScheme.onSecondaryContainer, size: 28),
+              ),
+              title: Text(l10n.promoteTitle, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+              subtitle: Text(l10n.promoteCardText),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/venue/promote'),
+            ),
+          ),
           const SizedBox(height: 24),
           Text(l10n.changeRequestsTitle, style: theme.textTheme.titleSmall),
           const SizedBox(height: 8),

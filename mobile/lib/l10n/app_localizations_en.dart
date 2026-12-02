@@ -1292,4 +1292,87 @@ class AppLocalizationsEn extends AppLocalizations {
   String discountPercentOff(int percent) {
     return '$percent% off';
   }
+
+  @override
+  String get promoteTitle => 'Promote';
+
+  @override
+  String get promoteCardText =>
+      'Get your restaurant shown at the very top of the app, among the week\'s picks.';
+
+  @override
+  String get promoteIntro =>
+      'A promoted restaurant is shown at the top of the app and marked \"Promoted\" in the list. Choose how long and pay by card.';
+
+  @override
+  String promoteFeaturedUntil(String date) {
+    return 'Your restaurant is promoted until $date.';
+  }
+
+  @override
+  String get promoteNotFeatured => 'Your restaurant is not promoted right now.';
+
+  @override
+  String get promoteFeaturedBadge => 'Promoted';
+
+  @override
+  String get promoteChoose => 'Choose how long';
+
+  @override
+  String promotePackageDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String promotePrice(String price) {
+    return '$price ₼';
+  }
+
+  @override
+  String get promotePay => 'Pay by card';
+
+  @override
+  String get promoteSecureNote =>
+      'You will enter your card on a secure payment page. HARA never sees or stores your card details.';
+
+  @override
+  String get promoteUnavailable => 'Online payment will open soon.';
+
+  @override
+  String get promoteNoPackages =>
+      'Nothing to choose yet. Please look again a little later.';
+
+  @override
+  String get promoteWaiting => 'Waiting for the result of the payment…';
+
+  @override
+  String get promoteWaitingHint =>
+      'Finish the payment on the payment page, then come back here.';
+
+  @override
+  String get promoteCheck => 'Check';
+
+  @override
+  String get promoteStartOver => 'Cancel';
+
+  @override
+  String promotePaid(String date) {
+    return 'Payment received! Your restaurant is promoted until $date.';
+  }
+
+  @override
+  String get promoteFailed =>
+      'The payment did not go through and nothing was taken from your card. You can try again.';
+
+  @override
+  String get promoteHistory => 'Payments';
+
+  @override
+  String get promoteStatusPaid => 'Paid';
+
+  @override
+  String get promoteStatusPending => 'Waiting';
+
+  @override
+  String get promoteStatusFailed => 'Not completed';
 }

@@ -1292,4 +1292,87 @@ class AppLocalizationsAz extends AppLocalizations {
   String discountPercentOff(int percent) {
     return '$percent% endirim';
   }
+
+  @override
+  String get promoteTitle => 'Önə çıxar';
+
+  @override
+  String get promoteCardText =>
+      'Restoranınız tətbiqin ən üstündə, \"Həftənin seçilmişləri\" sırasında görünsün.';
+
+  @override
+  String get promoteIntro =>
+      'Önə çıxarılan restoran tətbiqin ən üstündə və siyahıda \"Önə çıxarılıb\" nişanı ilə göstərilir. Müddəti seçin və kartla ödəyin.';
+
+  @override
+  String promoteFeaturedUntil(String date) {
+    return 'Restoranınız $date tarixinədək önə çıxarılıb.';
+  }
+
+  @override
+  String get promoteNotFeatured => 'Restoranınız hazırda önə çıxarılmayıb.';
+
+  @override
+  String get promoteFeaturedBadge => 'Önə çıxarılıb';
+
+  @override
+  String get promoteChoose => 'Müddəti seçin';
+
+  @override
+  String promotePackageDays(int days) {
+    return '$days gün';
+  }
+
+  @override
+  String promotePrice(String price) {
+    return '$price ₼';
+  }
+
+  @override
+  String get promotePay => 'Kartla ödə';
+
+  @override
+  String get promoteSecureNote =>
+      'Kartı təhlükəsiz ödəniş səhifəsində daxil edəcəksiniz. HARA kart məlumatlarınızı görmür və saxlamır.';
+
+  @override
+  String get promoteUnavailable => 'Onlayn ödəniş tezliklə açılacaq.';
+
+  @override
+  String get promoteNoPackages =>
+      'Hələlik seçim yoxdur. Bir az sonra yenidən baxın.';
+
+  @override
+  String get promoteWaiting => 'Ödənişin nəticəsi gözlənilir…';
+
+  @override
+  String get promoteWaitingHint =>
+      'Ödənişi ödəniş səhifəsində tamamlayın, sonra bura qayıdın.';
+
+  @override
+  String get promoteCheck => 'Yoxla';
+
+  @override
+  String get promoteStartOver => 'Ləğv et';
+
+  @override
+  String promotePaid(String date) {
+    return 'Ödəniş qəbul olundu! Restoranınız $date tarixinədək önə çıxarılıb.';
+  }
+
+  @override
+  String get promoteFailed =>
+      'Ödəniş alınmadı, kartdan vəsait çıxmayıb. Yenidən cəhd edə bilərsiniz.';
+
+  @override
+  String get promoteHistory => 'Ödənişlər';
+
+  @override
+  String get promoteStatusPaid => 'Ödənilib';
+
+  @override
+  String get promoteStatusPending => 'Gözlənilir';
+
+  @override
+  String get promoteStatusFailed => 'Alınmayıb';
 }

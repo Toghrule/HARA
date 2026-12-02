@@ -514,6 +514,10 @@ void main() {
     }
 
     testWidgets('shows the restaurant and earlier requests with HARA\'s answers', (tester) async {
+      // The restaurant tab has a promote card now; a taller screen keeps the whole list in view.
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(800, 1600);
+      addTearDown(tester.view.reset);
       final (_, venue) = await open(tester, owner: true);
       venue.changeRequests = [
         ChangeRequest(id: 'a', status: ChangeRequestState.rejected, createdAt: DateTime.now(), name: 'New name', adminNote: 'Not possible'),
@@ -531,6 +535,10 @@ void main() {
     });
 
     testWidgets('with no requests yet it says so', (tester) async {
+      // The restaurant tab has a promote card now; a taller screen keeps the whole list in view.
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(800, 1600);
+      addTearDown(tester.view.reset);
       await openRestaurant(tester);
 
       expect(find.text('No requests yet.'), findsOneWidget);

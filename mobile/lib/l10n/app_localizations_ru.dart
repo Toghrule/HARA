@@ -1292,4 +1292,87 @@ class AppLocalizationsRu extends AppLocalizations {
   String discountPercentOff(int percent) {
     return 'Скидка $percent%';
   }
+
+  @override
+  String get promoteTitle => 'Продвижение';
+
+  @override
+  String get promoteCardText =>
+      'Покажите ваш ресторан в самом верху приложения, среди избранных недели.';
+
+  @override
+  String get promoteIntro =>
+      'Продвигаемый ресторан показывается вверху приложения и отмечается в списке значком «Продвигается». Выберите срок и оплатите картой.';
+
+  @override
+  String promoteFeaturedUntil(String date) {
+    return 'Ваш ресторан продвигается до $date.';
+  }
+
+  @override
+  String get promoteNotFeatured => 'Сейчас ваш ресторан не продвигается.';
+
+  @override
+  String get promoteFeaturedBadge => 'Продвигается';
+
+  @override
+  String get promoteChoose => 'Выберите срок';
+
+  @override
+  String promotePackageDays(int days) {
+    return '$days дн.';
+  }
+
+  @override
+  String promotePrice(String price) {
+    return '$price ₼';
+  }
+
+  @override
+  String get promotePay => 'Оплатить картой';
+
+  @override
+  String get promoteSecureNote =>
+      'Карту вы введёте на защищённой странице оплаты. HARA не видит и не хранит данные вашей карты.';
+
+  @override
+  String get promoteUnavailable => 'Онлайн-оплата скоро заработает.';
+
+  @override
+  String get promoteNoPackages =>
+      'Пока выбирать не из чего. Загляните чуть позже.';
+
+  @override
+  String get promoteWaiting => 'Ждём результат оплаты…';
+
+  @override
+  String get promoteWaitingHint =>
+      'Завершите оплату на странице оплаты и вернитесь сюда.';
+
+  @override
+  String get promoteCheck => 'Проверить';
+
+  @override
+  String get promoteStartOver => 'Отмена';
+
+  @override
+  String promotePaid(String date) {
+    return 'Оплата получена! Ваш ресторан продвигается до $date.';
+  }
+
+  @override
+  String get promoteFailed =>
+      'Оплата не прошла, с карты ничего не списано. Можно попробовать снова.';
+
+  @override
+  String get promoteHistory => 'Платежи';
+
+  @override
+  String get promoteStatusPaid => 'Оплачено';
+
+  @override
+  String get promoteStatusPending => 'Ожидается';
+
+  @override
+  String get promoteStatusFailed => 'Не завершена';
 }

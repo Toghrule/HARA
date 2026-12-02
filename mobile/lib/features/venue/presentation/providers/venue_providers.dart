@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/auth/auth_controller.dart';
 import '../../../reservations/data/reservation_state.dart';
+import '../../data/promotion.dart';
 import '../../data/venue_me.dart';
 import '../../data/venue_models.dart';
 import '../../data/venue_repository.dart';
@@ -48,6 +49,13 @@ final venueStaffProvider = FutureProvider.autoDispose<List<StaffMember>>((ref) {
   _dependOnSignedInPerson(ref);
 
   return ref.watch(venueRepositoryProvider).getStaff();
+});
+
+/// What the owner can buy to be featured, and how the restaurant stands.
+final venuePromotionProvider = FutureProvider.autoDispose<VenuePromotion>((ref) {
+  _dependOnSignedInPerson(ref);
+
+  return ref.watch(venueRepositoryProvider).getPromotion();
 });
 
 final venueChangeRequestsProvider = FutureProvider.autoDispose<List<ChangeRequest>>((ref) {

@@ -285,6 +285,24 @@ class _RestaurantTile extends ConsumerWidget {
                       errorBuilder: (context, error, stackTrace) => placeholder,
                       loadingBuilder: (context, child, progress) => progress == null ? child : placeholder,
                     ),
+                  if (restaurant.isFeatured)
+                    Positioned(
+                      left: 8,
+                      top: 8,
+                      child: Container(
+                        key: Key('featured-${restaurant.id}'),
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(12)),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.star_rounded, size: 14, color: Color(0xFFE4B744)),
+                            const SizedBox(width: 4),
+                            Text(l10n.promoteFeaturedBadge, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700)),
+                          ],
+                        ),
+                      ),
+                    ),
                   if (restaurant.discountPercent > 0)
                     Positioned(
                       left: 12,

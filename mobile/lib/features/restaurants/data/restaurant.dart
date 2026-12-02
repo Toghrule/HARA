@@ -19,6 +19,7 @@ class Restaurant {
     this.ratingAverage,
     this.ratingCount = 0,
     this.district,
+    this.isFeatured = false,
   });
 
   factory Restaurant.fromJson(Map<String, dynamic> json) => Restaurant(
@@ -42,6 +43,7 @@ class Restaurant {
         ratingAverage: (json['ratingAverage'] as num?)?.toDouble(),
         ratingCount: (json['ratingCount'] as num?)?.toInt() ?? 0,
         district: json['district'] as String?,
+        isFeatured: json['isFeatured'] as bool? ?? false,
       );
 
   final String id;
@@ -74,6 +76,9 @@ class Restaurant {
 
   /// The area of Baku, as a code (see [districtCodes]), or `null` when none was set.
   final String? district;
+
+  /// Is the restaurant one of the promoted picks today (it paid for it)?
+  final bool isFeatured;
 
   /// Every photo to show, the cover first, without repeats.
   List<Uri> get photoUris => {

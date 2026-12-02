@@ -4,6 +4,7 @@ import '../../../core/feature_flags.dart';
 import '../../../core/network/api_client.dart';
 import '../../reservations/data/reservation_state.dart';
 import '../../restaurants/data/opening_hours.dart';
+import 'promotion.dart';
 import 'venue_me.dart';
 import 'venue_models.dart';
 
@@ -45,6 +46,27 @@ class VenueRepository {
   /// Accepts the current legal texts that are still pending. A version of `0` is for a text that is not pending.
   Future<void> acceptTerms({required int termsVersion, required int venueAgreementVersion}) async {
     await _apiClient.dio.post<void>('/api/venue/terms/accept', data: {'termsVersion': termsVersion, 'venueAgreementVersion': venueAgreementVersion});
+  }
+
+  /// Owner only: the "promote" screen: what can be bought, how long the restaurant is featured, the latest payments.
+  Future<VenuePromotion> getPromotion() async {
+    final response = await _apiClient.dio.get<Map<String, dynamic>>('/api/venue/promotion');
+
+    return VenuePromotion.fromJson(response.data!);
+  }
+
+  /// Owner only: starts paying for [packageId]. The answer holds the payment page where the card is typed (HARA never sees it).
+  Future<StartedPayment> startPayment({required String packageId, required String language}) async {
+    final response = await _apiClient.dio.post<Map<String, dynamic>>('/api/venue/promotion/checkout', data: {'packageId': packageId, 'language': language});
+
+    return StartedPayment.fromJson(response.data!);
+  }
+
+  /// How one of the owner's payments stands (the provider tells the server; the app asks the server).
+  Future<PromotionPayment> getPayment(String paymentId) async {
+    final response = await _apiClient.dio.get<Map<String, dynamic>>('/api/venue/promotion/payments/$paymentId');
+
+    return PromotionPayment.fromJson(response.data!);
   }
 
   /// The numbers for the statistics tab.

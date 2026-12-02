@@ -25,6 +25,7 @@ import 'package:hara/features/restaurants/data/restaurant_filters.dart';
 import 'package:hara/features/restaurants/data/restaurant_sort.dart';
 import 'package:hara/features/restaurants/data/restaurants_repository.dart';
 import 'package:hara/features/venue/data/venue_repository.dart';
+import 'package:hara/features/venue/presentation/screens/promote_screen.dart';
 import 'package:hara/main.dart';
 
 AuthSession testSession({
@@ -416,6 +417,7 @@ class AppHarness {
     this.locationService,
     this.advertisements = const [],
     this.adLinkOpener,
+    this.paymentOpener,
     this.customer,
     List<Review> reviews = const [],
     bool googleAvailable = false,
@@ -438,6 +440,7 @@ class AppHarness {
   /// The banners the admin panel would hand out, and what to do with a tapped banner's address.
   final List<Advertisement> advertisements;
   final Future<void> Function(BuildContext, Uri)? adLinkOpener;
+  final Future<void> Function(BuildContext, Uri)? paymentOpener;
   /// A customer already signed in with Google when the app starts (null = nobody).
   final CustomerSession? customer;
   final MemoryCustomerStorage customerStorage;
@@ -471,6 +474,7 @@ class AppHarness {
           if (locationService != null) locationServiceProvider.overrideWithValue(locationService!),
           advertisementsProvider.overrideWith((ref) async => advertisements),
           if (adLinkOpener != null) adLinkOpenerProvider.overrideWithValue(adLinkOpener!),
+          if (paymentOpener != null) paymentPageOpenerProvider.overrideWithValue(paymentOpener!),
         ],
         child: const HaraApp(),
       ),
