@@ -19,6 +19,7 @@ public static class RateLimitPolicies
     public const string DiscountCodes = "DiscountCodes";
     public const string RestaurantEvents = "RestaurantEvents";
     public const string Reviews = "Reviews";
+    public const string Payments = "Payments";
 }
 
 public sealed class RateLimitPolicyOptions
@@ -63,6 +64,8 @@ public static class RateLimitingExtensions
             AddPerIpPolicy(options, configuration, RateLimitPolicies.RestaurantEvents, defaultPermitLimit: 600);
             // Writing or changing a review.
             AddPerIpPolicy(options, configuration, RateLimitPolicies.Reviews, defaultPermitLimit: 60);
+            // Starting a payment and asking how it ended (the app asks a few times after the owner comes back).
+            AddPerIpPolicy(options, configuration, RateLimitPolicies.Payments, defaultPermitLimit: 120);
         });
 
         return services;

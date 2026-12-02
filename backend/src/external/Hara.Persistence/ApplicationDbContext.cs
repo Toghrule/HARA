@@ -7,6 +7,7 @@ using Hara.Domain.Faq;
 using Hara.Domain.Members;
 using Hara.Domain.Customers;
 using Hara.Domain.Discounts;
+using Hara.Domain.Payments;
 using Hara.Domain.Reservations;
 using Hara.Domain.Restaurants;
 using Hara.Persistence.Identity;
@@ -64,6 +65,10 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<Review> Reviews => Set<Review>();
 
     public DbSet<RestaurantEvent> RestaurantEvents => Set<RestaurantEvent>();
+
+    public DbSet<PromotionPackage> PromotionPackages => Set<PromotionPackage>();
+
+    public DbSet<PromotionPayment> PromotionPayments => Set<PromotionPayment>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

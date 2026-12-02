@@ -176,6 +176,7 @@ app.MapReservationsEndpoints();
 app.MapDiscountEndpoints();
 app.MapCustomerEndpoints();
 app.MapVenueEndpoints();
+app.MapPaymentEndpoints();
 app.MapChangeRequestsEndpoints();
 app.MapAdvertisementsEndpoints();
 app.MapCompanyInfoEndpoints();

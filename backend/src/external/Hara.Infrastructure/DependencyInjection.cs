@@ -3,6 +3,7 @@ using Hara.Application.Notifications;
 using Hara.Infrastructure.Email;
 using Hara.Infrastructure.Files;
 using Hara.Infrastructure.Notifications;
+using Hara.Infrastructure.Payments;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -33,6 +34,22 @@ public static class DependencyInjection
         else
         {
             services.AddSingleton<IEmailSender, UnconfiguredEmailSender>();
+        }
+
+        // Online payment: Epoint, a test page of our own (Sandbox), or none yet.
+        services.Configure<PaymentOptions>(configuration.GetSection(PaymentOptions.SectionName));
+        var payments = configuration.GetSection(PaymentOptions.SectionName).Get<PaymentOptions>() ?? new PaymentOptions();
+        switch (payments.Provider.ToLowerInvariant())
+        {
+            case "epoint":
+                services.AddHttpClient<IPaymentProvider, EpointPaymentProvider>(client => client.Timeout = TimeSpan.FromSeconds(20));
+                break;
+            case "sandbox":
+                services.AddSingleton<IPaymentProvider, SandboxPaymentProvider>();
+                break;
+            default:
+                services.AddSingleton<IPaymentProvider, NoPaymentProvider>();
+                break;
         }
 
         return services;
