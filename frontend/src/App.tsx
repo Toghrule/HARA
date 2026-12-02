@@ -14,6 +14,7 @@ import { ReservationsPage } from "./features/reservations/ReservationsPage";
 import { StatisticsPage } from "./features/statistics/StatisticsPage";
 import { VisitsPage } from "./features/visits/VisitsPage";
 import { ReviewsPage } from "./features/reviews/ReviewsPage";
+import { PaymentsPage } from "./features/payments/PaymentsPage";
 import { PasswordResetsPage } from "./features/password-resets/PasswordResetsPage";
 import { AdvertisementsPage } from "./features/advertisements/AdvertisementsPage";
 import { FaqPage } from "./features/faq/FaqPage";
@@ -42,6 +43,7 @@ export default function App() {
                 <Route path="statistics" element={<StatisticsPage />} />
                 <Route path="visits" element={<VisitsPage />} />
                 <Route path="reviews" element={<ReviewsPage />} />
+                <Route path="payments" element={<PaymentsPage />} />
                 <Route path="password-resets" element={<PasswordResetsPage />} />
                 <Route path="submissions" element={<SubmissionsPage />} />
                 <Route path="change-requests" element={<ChangeRequestsPage />} />

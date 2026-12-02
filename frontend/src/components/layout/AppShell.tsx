@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   Building2,
+  CreditCard,
   BarChart3,
   CalendarCheck,
   HelpCircle,
@@ -28,6 +29,7 @@ const navItems = [
   { to: "/statistics", label: "Statistics", icon: BarChart3, end: false },
   { to: "/visits", label: "Visits", icon: Users, end: false },
   { to: "/reviews", label: "Reviews", icon: Star, end: false },
+  { to: "/payments", label: "Payments", icon: CreditCard, end: false },
   { to: "/password-resets", label: "Password resets", icon: KeyRound, end: false },
   { to: "/submissions", label: "Submissions", icon: Inbox, end: false },
   { to: "/change-requests", label: "Change requests", icon: FilePenLine, end: false },
